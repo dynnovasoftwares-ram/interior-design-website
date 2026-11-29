@@ -1,0 +1,241 @@
+
+@import "tailwindcss";
+
+/* =========================================
+   1. GLOBAL DESIGN VARIABLES
+========================================= */
+
+:root {
+  /* Background colors */
+  --bg: #E9EBE2;
+  --surface: #F6F7F1;
+
+  /* Text colors */
+  --ink: #16231D;
+  --muted: #4F5F55;
+
+  /* Brand colors */
+  --forest: #23382F;
+  --gold: #E4A11B;
+  --burgundy: #8B2252;
+
+  /* Borders */
+  --line: #C5CCBC;
+
+  /* Button colors */
+  --btn: #23382F;
+  --btn-ink: #F6F7F1;
+}
+
+/* =========================================
+   2. TAILWIND CSS v4 THEME
+========================================= */
+
+@theme inline {
+  /* Custom colors */
+
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+
+  --color-forest: var(--forest);
+  --color-gold: var(--gold);
+  --color-burgundy: var(--burgundy);
+
+  --color-btn: var(--btn);
+  --color-btn-ink: var(--btn-ink);
+
+  /* Custom fonts */
+
+  --font-heading: var(--font-bricolage);
+  --font-body: var(--font-source-serif);
+
+  /* Custom container */
+
+  --container-site: 1160px;
+}
+
+/* =========================================
+   3. GLOBAL RESET
+========================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 85px;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+
+  background: var(--bg);
+  color: var(--ink);
+
+  font-family: var(--font-source-serif), Georgia, serif;
+
+  font-size: 18px;
+  line-height: 1.65;
+}
+
+/* =========================================
+   4. TYPOGRAPHY
+========================================= */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0;
+
+  font-family: var(--font-bricolage), sans-serif;
+
+  font-weight: 700;
+  color: var(--ink);
+}
+
+h1 {
+  font-size: clamp(2.7rem, 7vw, 5.4rem);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+}
+
+h2 {
+  font-size: clamp(2rem, 4.6vw, 3.2rem);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+
+h3 {
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+p {
+  margin: 0;
+  color: var(--muted);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* =========================================
+   5. FORMS AND BUTTONS
+========================================= */
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+textarea {
+  resize: vertical;
+}
+
+/* =========================================
+   6. IMAGES AND MEDIA
+========================================= */
+
+img,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+/* =========================================
+   7. LISTS
+========================================= */
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+}
+
+/* =========================================
+   8. ACCESSIBILITY
+========================================= */
+
+:focus-visible {
+  outline: 3px solid var(--burgundy);
+  outline-offset: 4px;
+}
+
+::selection {
+  background: var(--gold);
+  color: var(--ink);
+}
+
+/* =========================================
+   9. SMOOTH TRANSITIONS
+========================================= */
+
+a,
+button {
+  transition:
+    color 0.25s ease,
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+/* =========================================
+   10. RESPONSIVE SETTINGS
+========================================= */
+
+@media (max-width: 768px) {
+  body {
+    font-size: 16px;
+  }
+
+  html {
+    scroll-padding-top: 72px;
+  }
+}
+
+/* =========================================
+   11. REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
